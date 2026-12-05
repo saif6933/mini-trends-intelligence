@@ -20,7 +20,7 @@ export default function TrendsPage() {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-       npm run dev
+       <h1>📈 Trends Intelligence</h1>
 
         <p style={styles.subtitle}>
           Real-time country trend ranking and category intelligence
