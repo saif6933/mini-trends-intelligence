@@ -23,7 +23,7 @@ export default function TrendsPage() {
        <h1>📈 Trends Intelligence</h1>
 
         <p style={styles.subtitle}>
-          Real-time country trend ranking and category intelligence
+          Country trend ranking and category intelligence (sample data)
         </p>
 
         <select

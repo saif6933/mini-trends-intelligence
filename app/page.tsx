@@ -23,14 +23,14 @@ export default function HomePage() {
     <div style={styles.container}>
       {/* HERO */}
       <section style={styles.hero}>
-        <div style={styles.badge}>LIVE INTELLIGENCE SYSTEM</div>
+        <div style={styles.badge}>SAMPLE DATA PREVIEW</div>
 
         <h1 style={styles.heroTitle}>
           🌍 Intelligence Command Center
         </h1>
 
         <p style={styles.heroText}>
-          Real-time global trend intelligence dashboard with AI-driven insights
+          Global trend intelligence dashboard (sample data)
         </p>
       </section>
 
@@ -65,7 +65,7 @@ export default function HomePage() {
 
       {/* LIVE INTELLIGENCE */}
       <section style={styles.sectionTitle}>
-        <h2>🔥 Live Intelligence Preview</h2>
+        <h2>🔥 Intelligence Preview (Sample Data)</h2>
       </section>
 
       <section style={styles.grid}>
@@ -104,7 +104,7 @@ export default function HomePage() {
 
       {/* FOOTER */}
       <div style={styles.footer}>
-        Stable Mode Active • UI Polished Version
+        Prototype • Sample Data
       </div>
     </div>
   );

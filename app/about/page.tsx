@@ -35,7 +35,7 @@ export default function AboutPage() {
             color: "#d6d6d6",
           }}
         >
-          Mini Trends Intelligence System is a real-time intelligence platform
+          Mini Trends Intelligence System is an early-stage intelligence prototype
           designed to analyze global trends, viral content signals, and keyword
           opportunities across multiple markets.
         </p>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Mini Trends Intelligence",
   },
   description:
-    "Real-time trends, viral content, and keyword intelligence dashboard with AI-powered actionable insights.",
+    "Early-stage trends, viral content, and keyword intelligence prototype using sample data.",
   keywords: [
     "trends",
     "viral content",

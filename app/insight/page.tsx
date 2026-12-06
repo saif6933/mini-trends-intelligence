@@ -35,7 +35,7 @@ export default function InsightPage() {
         <h1 style={styles.title}>🧠 Insight Command Center</h1>
 
         <p style={styles.subtitle}>
-          Actionable AI-driven recommendations from real-time intelligence signals
+          Sample recommendations based on the current sample data
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export default function InsightPage() {
 
       {/* FOOTER NOTE */}
       <div style={styles.footer}>
-        Insight Engine • Real-time Recommendation System
+        Insight Engine • Sample Data Preview
       </div>
     </div>
   );
