@@ -23,6 +23,8 @@ import {
   PipelineInputItem,
 } from "../lib/intelligence/pipelineIntegration";
 import { processKeywordIdentity } from "../lib/intelligence/keywordIdentityEngine";
+import { CANONICAL_ALIASES } from "../lib/data/canonicalAliases";
+import { keywordCanonicalMap } from "../lib/data/keywordCanonicalMap";
 
 type CategoryData = { visible?: string[]; more?: string[] };
 type CountryCategoryMap = Record<string, Record<string, CategoryData>>;
@@ -238,6 +240,51 @@ for (const raw of uniqueRaw) {
 }
 line(`Count: ${diverge.length}`);
 diverge.slice(0, 40).forEach((d) => line(`  - ${d}`));
+
+// ----------------------------------------------------------
+// H. Dictionary recognition (REPORT ONLY)
+// "Recognised" = the keyword (trimmed, case-insensitive) appears as a
+// canonical name, alias or variant in either dictionary
+// (canonicalAliases.ts or keywordCanonicalMap.ts).
+// "Not yet recognised" does NOT mean wrong, invalid or rejected:
+// it only means the dictionaries do not list that keyword yet.
+// Nothing here rejects or changes any keyword.
+// ----------------------------------------------------------
+head("H. DICTIONARY RECOGNITION (report only, nothing is rejected)");
+const knownTerms = new Set<string>();
+for (const a of CANONICAL_ALIASES) {
+  knownTerms.add(a.canonical.trim().toLowerCase());
+  a.aliases.forEach((x) => knownTerms.add(x.trim().toLowerCase()));
+}
+for (const m of keywordCanonicalMap) {
+  knownTerms.add(m.canonical.trim().toLowerCase());
+  m.variants.forEach((x) => knownTerms.add(x.trim().toLowerCase()));
+}
+const uniqueBySource: Record<string, Set<string>> = {
+  trend: new Set<string>(),
+  viral: new Set<string>(),
+  country: new Set<string>(),
+};
+const allUnique = new Set<string>();
+for (const i of items) {
+  const k = i.rawKeyword.trim().toLowerCase();
+  allUnique.add(k);
+  const src = i.context?.source ?? "";
+  if (uniqueBySource[src]) uniqueBySource[src].add(k);
+}
+const pct = (a: number, b: number) => (b === 0 ? "0.0" : ((100 * a) / b).toFixed(1));
+const countKnown = (s: Set<string>) => Array.from(s).filter((k) => knownTerms.has(k)).length;
+const allKnown = countKnown(allUnique);
+line(`Dictionaries: ${CANONICAL_ALIASES.length} alias entries + ${keywordCanonicalMap.length} canonical-map entries`);
+line(`Unique keywords (all files) : ${allUnique.size}`);
+line(`  recognised by a dictionary: ${allKnown} (${pct(allKnown, allUnique.size)}%)`);
+line(`  not yet in a dictionary   : ${allUnique.size - allKnown} (${pct(allUnique.size - allKnown, allUnique.size)}%)`);
+for (const src of ["trend", "viral", "country"]) {
+  const s = uniqueBySource[src];
+  const kn = countKnown(s);
+  line(`  ${src.padEnd(8)} unique=${String(s.size).padStart(5)}  recognised=${String(kn).padStart(4)} (${pct(kn, s.size)}%)`);
+}
+line("Note: 'not yet in a dictionary' means coverage, not quality. A real new keyword is simply not listed yet.");
 
 line();
 line(`Finished in ${((Date.now() - started) / 1000).toFixed(1)} seconds.`);
